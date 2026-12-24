@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Dark FinTech Analytics Dashboard for monitoring financial performance and transactions.">
+
+    <title>FinCore | FinTech Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <span>FinCore<span class="brand-dot">.</span></span>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <nav class="sidebar-nav">
+
+                    <a href="#overview" class="nav-item active">
+                        <span class="nav-icon">▦</span>
+                        Overview
+                    </a>
+
+                    <a href="#analytics" class="nav-item">
+                        <span class="nav-icon">▥</span>
+                        Analytics
+                    </a>
+
+                    <a href="#transactions" class="nav-item">
+                        <span class="nav-icon">⇄</span>
+                        Transactions
+                    </a>
+
+                    <a href="#customers" class="nav-item">
+                        <span class="nav-icon">♙</span>
+                        Customers
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MANAGEMENT</p>
+
+                <nav class="sidebar-nav">
+
+                    <a href="#reports" class="nav-item">
+                        <span class="nav-icon">▤</span>
+                        Reports
+                    </a>
+
+                    <a href="#settings" class="nav-item">
+                        <span class="nav-icon">⚙</span>
+                        Settings
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-profile">
+                    <div class="avatar">M</div>
+
+                    <div>
+                        <strong>Mahmoud</strong>
+                        <span>Administrator</span>
+                    </div>
+
+                    <span class="profile-menu">⋯</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="breadcrumb">Dashboard / Overview</p>
+                        <h1>Financial Overview</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="global-search"
+                            placeholder="Search transactions...">
+                    </label>
+
+                    <button class="notification-btn"
+                        aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-date">
+                        <span>Today</span>
+                        <strong id="current-date">Loading...</strong>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="dashboard-content" id="overview">
+
+                <div class="welcome-row">
+                    <div>
+                        <h2>Welcome back, Mahmoud 👋</h2>
+                        <p>Here's what's happening with your finances today.</p>
+                    </div>
+
+                    <button class="export-btn" id="export-btn">
+                        ↓ Export Report
+                    </button>
+                </div>
+
+                <!-- KPI CARDS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-header">
+                            <span>Total Balance</span>
+                            <span class="stat-icon blue">◈</span>
+                        </div>
+
+                        <h3 id="total-balance">$128,450.00</h3>
+
+                       <p class="stat-change" id="balance-change">
+                         N/A <span>vs last month</span>
+                       </p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-header">
+                            <span>Total Revenue</span>
+                            <span class="stat-icon green">↗</span>
+                        </div>
+
+                        <h3 id="total-revenue">$24,850.00</h3>
+
+                        <p class="stat-change" id="revenue-change">
+                           N/A <span>vs last month</span>
+                           </p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-header">
+                            <span>Transactions</span>
+                            <span class="stat-icon purple">⇄</span>
+                        </div>
+
+                        <h3 id="total-transactions">1,284</h3>
+
+                    <p class="stat-change" id="transactions-change">
+                        N/A <span>vs last month</span>
+                       </p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-header">
+                            <span>Customers</span>
+                            <span class="stat-icon orange">♙</span>
+                        </div>
+
+                        <h3 id="total-customers">856</h3>
+
+                     <p class="stat-change" id="customers-change">
+                      N/A <span>vs last month</span>
+                        </p>
+                    </article>
+
+                </div>
+
+                <!-- CHARTS -->
+                <div class="charts-grid" id="analytics">
+
+                    <article class="chart-card revenue-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Revenue Analytics</h3>
+                                <p>Financial performance over time</p>
+                            </div>
+
+                            <select id="revenue-period"
+                                aria-label="Revenue period">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="revenue-chart"></canvas>
+                        </div>
+
+                    </article>
+
+                    <article class="chart-card distribution-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Transaction Distribution</h3>
+                                <p>By transaction category</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container doughnut-container">
+                            <canvas id="distribution-chart"></canvas>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- TRANSACTIONS -->
+                <section class="transactions-card"
+                    id="transactions">
+
+
+<div class="card-heading transactions-heading">
+
+    <div>
+        <h3>Recent Transactions</h3>
+        <p>Monitor your latest financial activity</p>
+    </div>
+
+    <div class="transaction-actions">
+
+        <button class="add-transaction-btn" id="add-transaction-btn" type="button">
+            + Add Transaction
+        </button>
+
+        <button class="view-all-btn" id="view-all-btn" type="button">
+            View All →
+        </button>
+        <button
+         class="view-all-btn"
+           id="clear-customer-filter-btn"
+          type="button"
+          hidden>
+           Clear Filter
+          </button>
+    </div>
+
+</div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                               <tr>
+                                   <th>TRANSACTION</th>
+                                   <th>CUSTOMER</th>
+                                   <th>DATE</th>
+                                   <th>TYPE</th>
+                                   <th>STATUS</th>
+                                   <th>AMOUNT</th>
+                                   <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactions-body">
+                                <!-- Generated by JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="table-footer" id="table-footer">
+                        Showing recent transactions
+                    </p>
+
+                </section>
+
+<!-- SETTINGS -->
+<section class="settings-card" id="settings">
+
+                <!-- CUSTOMERS -->
+                <section class="transactions-card customers-card"
+                    id="customers">
+
+                    <div class="card-heading transactions-heading">
+
+                        <div>
+                            <h3>Customers</h3>
+                            <p>Manage your registered customers</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="add-transaction-btn"
+                            id="add-customer-btn">
+                            + Add Customer
+                        </button>
+
+                    </div>
+
+                    <div class="search-box customer-search">
+                        <input
+                            type="search"
+                            id="customer-search"
+                            placeholder="Search customers..."
+                            aria-label="Search customers">
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>CUSTOMER ID</th>
+                                    <th>NAME</th>
+                                    <th>EMAIL</th>
+                                    <th>REGISTRATION DATE</th>
+                                    <th>TRANSACTIONS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customers-body">
+                                <!-- Generated by JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="table-footer" id="customers-footer">
+                        No customers registered yet.
+                    </p>
+
+                </section>
+                <!-- END CUSTOMERS -->
+<!-- CUSTOMER DETAILS -->
+<section class="transactions-card" id="customer-details" hidden>
+
+    <div class="card-heading transactions-heading">
+
+        <div>
+            <h3 id="customer-details-name">Customer Details</h3>
+            <p>Customer information and financial activity</p>
+        </div>
+
+    <button
+        type="button"
+        class="view-all-btn"
+        id="edit-customer-details-btn">
+        Edit Customer
+    </button>
+
+    <button
+       type="button"
+       class="view-all-btn"
+       id="back-to-customers-btn">
+        Back to Customers
+    </button>
+
+    </div>
+
+    <div id="customer-details-content"></div>
+
+</section>
+<!-- END CUSTOMER DETAILS -->
+    <!-- ADD CUSTOMER MODAL -->
+    <div class="modal-overlay" id="customer-modal" aria-hidden="true">
+
+        <div class="modal-card" role="dialog" aria-modal="true"
+             aria-labelledby="customer-modal-title">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="customer-modal-title">Add Customer</h2>
+                    <p>Enter the customer details below.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close-btn"
+                    id="close-customer-modal-btn"
+                    aria-label="Close">
+                    &times;
+                </button>
+            </div>
+
+            <form id="customer-form">
+
+                <div class="form-group">
+                    <label for="customer-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="John Smith"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="customer-email"
+                        placeholder="john@example.com"
+                        maxlength="254"
+                        required>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancel-customer-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Customer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    <!-- END ADD CUSTOMER MODAL -->
+
+    <div class="card-heading">
+        <div>
+            <h3>Settings</h3>
+            <p>Manage your dashboard data.</p>
+        </div>
+    </div>
+
+    <div class="settings-content">
+
+        <div class="settings-info">
+            <h4>Demo Data</h4>
+            <p>
+                Restore the original demo transactions.
+                All custom transaction changes will be lost.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="reset-demo-btn"
+            class="reset-demo-btn">
+            Reset Demo Data
+        </button>
+
+    </div>
+
+</section>
+
+<!-- REPORTS -->
+<section class="transactions-card" id="reports">
+
+    <div class="card-heading">
+        <div>
+            <h3>Reports</h3>
+            <p>Customer financial performance and activity</p>
+        </div>
+    </div>
+
+    <div class="card-heading">
+    <div>
+        <h4>Customer Financial Summary</h4>
+        <p>Financial overview by customer</p>
+    </div>
+
+    <button type="button" class="view-all-btn" id="export-customer-summary-btn">
+        Export CSV
+    </button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>CUSTOMER</th>
+                    <th>TRANSACTIONS</th>
+                    <th>TOTAL INCOME</th>
+                    <th>TOTAL EXPENSES</th>
+                    <th>NET TOTAL</th>
+                </tr>
+            </thead>
+
+            <tbody id="customer-financial-summary-body">
+                <!-- Generated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <p class="table-footer" id="customer-financial-summary-footer">
+        Customer financial summary
+    </p>
+
+</section>
+<!-- END REPORTS -->
+
+                <footer class="dashboard-footer">
+                    © <span id="current-year">2026</span> FinCore.
+                    Built by Mahmoud.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ADD TRANSACTION MODAL -->
+    <div class="modal-overlay" id="transaction-modal" aria-hidden="true">
+
+        <div class="modal-card" role="dialog" aria-modal="true"
+             aria-labelledby="modal-title">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title">Add Transaction</h2>
+                    <p>Enter the transaction details below.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn"
+                        id="close-modal-btn" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+                    <label for="transaction-id">Transaction ID</label>
+                    <input type="text" id="transaction-id"
+                           placeholder="TXN-1009" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction-name">Transaction Name</label>
+                    <input type="text" id="transaction-name"
+                           placeholder="Website Development" required>
+                </div>
+                <div class="form-group">
+                     <label for="transaction-customer">Customer (Optional)</label>
+
+                    <select id="transaction-customer">
+                    <option value="">No customer associated</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-category">Category</label>
+                    <select id="transaction-category" required>
+                        <option value="">Select category</option>
+                        <option value="Payment">Payment</option>
+                        <option value="Transfer">Transfer</option>
+                        <option value="Subscription">Subscription</option>
+                        <option value="Refund">Refund</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction-date">Date</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction-type">Type</label>
+                    <select id="transaction-type" required>
+                        <option value="">Select type</option>
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction-status">Status</label>
+                    <select id="transaction-status" required>
+                        <option value="">Select status</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction-amount">Amount (USD)</label>
+                    <input type="number" id="transaction-amount"
+                           min="0.01" step="0.01"
+                           placeholder="250.00" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn"
+                            id="cancel-modal-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Transaction
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
