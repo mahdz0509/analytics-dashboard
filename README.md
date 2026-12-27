@@ -16,6 +16,16 @@ The project includes:
 - Financial reports and CSV exports.
 - Interactive charts powered by Chart.js.
 
+## Screenshots
+
+### Landing Page
+
+![FinCore Landing Page](assets/images/fincore-landing.webp)
+
+### Financial Dashboard
+
+![FinCore Financial Dashboard](assets/images/fincore-dashboard.webp)
+
 ## Features
 
 ### Landing Page
@@ -48,6 +58,12 @@ analytics-dashboard/
 │
 ├── index.html
 ├── README.md
+├── .gitignore
+│
+├── assets/
+│   └── images/
+│       ├── fincore-landing.webp
+│       └── fincore-dashboard.webp
 │
 ├── css/
 │   └── landing.css
@@ -82,6 +98,11 @@ git clone https://github.com/mahdz0509/analytics-dashboard.git
 4. Click **Open Dashboard** to access the financial dashboard.
 
 Alternatively, use the VS Code Live Server extension.
+
+## Live Demo
+
+- **Landing Page:** https://mahdz0509.github.io/analytics-dashboard/
+- **Dashboard:** https://mahdz0509.github.io/analytics-dashboard/dashboard/
 
 ## Data Storage
 
